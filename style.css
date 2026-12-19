@@ -1,43 +1,22 @@
-/* Minimalist Dark Theme */
-
-/* Custom Fonts */
-@font-face {
-    font-family: 'Frame';
-    src: url('fonts/Frame.otf') format('opentype');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Barlow-elasticc';
-    src: url('fonts/Barlow-elasticc.otf') format('opentype');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Barlaxent';
-    src: url('fonts/Barlaxent.otf') format('opentype');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'jgs';
-    src: url('fonts/jgs9.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
+/* ==========================================================================
+   Sonia Murthy — Personal Website
+   Pure Black Cosmos · Home Screen · Helvetica Narrow
+   ========================================================================== */
 
 :root {
     --bg-dark: #000000;
     --text-primary: #ffffff;
     --text-secondary: #e2e2ea;
     --link-color: #41baee;
+
+    --content-width: clamp(720px, 70vw, 1060px);
+
+    --font-main: 'Helvetica Neue Condensed', 'Helvetica Condensed', 'Arial Narrow', Arial, sans-serif;
+    --body-size: clamp(0.86rem, 1.07vw, 1.15rem);
+    --title-size: clamp(0.96rem, 1.17vw, 1.27rem);
+    --text-scale: 1;
+    --body-leading: 1.66;
+    --body-tracking: 0.012em;
 }
 
 * {
@@ -46,7 +25,28 @@
     box-sizing: border-box;
 }
 
-/* Pulsing orb cursor */
+html {
+    height: 100%;
+    overscroll-behavior: none;
+    background-color: var(--bg-dark);
+}
+
+body {
+    font-family: var(--font-main);
+    font-weight: 400;
+    background-color: var(--bg-dark);
+    color: var(--text-secondary);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   AMBIENT LAYERS (Cursor Orb, Constellation Canvas, Scattered Original Shapes)
+   ========================================================================== */
+
 .cursor-orb {
     position: fixed;
     width: 120px;
@@ -58,6 +58,8 @@
     transform: translate(-50%, -50%);
     animation: pulse-orb 4s ease-in-out infinite;
     mix-blend-mode: difference;
+    left: -200px;
+    top: -200px;
 }
 
 @keyframes pulse-orb {
@@ -71,831 +73,250 @@
     }
 }
 
-html {
-    scroll-behavior: smooth;
-    height: 100%;
-    overscroll-behavior: none;
-}
-
-body {
-    font-family: 'Helvetica Neue Condensed', 'Helvetica Condensed', 'Arial Narrow', Arial, sans-serif;
-    font-weight: 400;
-    background-color: var(--bg-dark);
-    position: relative;
-}
-
-/* Background grain texture - procedural SVG noise, on top of graphics, behind text */
-.grain-overlay {
+.constellation-canvas {
     position: fixed;
-    top: -5%;
-    left: -5%;
-    width: 110%;
-    height: 110%;
-    opacity: 0.12;
-    pointer-events: none;
-    z-index: 1;
-    will-change: opacity;
-}
-
-/* Portrait Background */
-.portrait-container {
-    position: fixed;
-    bottom: -4%;
-    height: clamp(60vh, 70vh, 80vh);
-    left: 0%;
-    width: auto;
-    z-index: 2;
-    pointer-events: auto;
-}
-
-.portrait {
-    height: 100%;
-    width: auto;
-    display: block;
-    object-fit: contain;
-    object-position: bottom left;
-    filter: brightness(0.75);
-}
-
-/* Background Shapes */
-.background-shapes {
-    position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 0;
+    z-index: 1;
 }
 
-.bg-shape {
-    position: absolute;
-    opacity: 0.5;
-    z-index: 4;
-}
-
-/* Twinkle animation (used by portal icon) */
-@keyframes twinkle {
-    0%, 100% { opacity: 0.2; }
-    50% { opacity: 1; }
-}
-
-/* Sparkles */
-[class*="shape-sparkle"] {
-    opacity: 0.4;
-}
-
-/* Non-sparkle shapes are static */
-
-/* Sparkles with varying sizes - spread across entire viewport, behind portrait */
-/* Using viewport-relative units for responsive scaling */
-.shape-sparkle-1 {
-    width: clamp(12px, 1.2vw, 22px);
-    top: 3%;
-    left: 5%;
-}
-
-.shape-sparkle-2 {
-    width: clamp(40px, 4vw, 75px);
-    top: 7%;
-    right: 38%;
-}
-
-.shape-sparkle-3 {
-    width: clamp(16px, 1.5vw, 28px);
-    top: 14%;
-    left: 22%;
-}
-
-.shape-sparkle-4 {
-    width: clamp(45px, 4.5vw, 85px);
-    top: 11%;
-    right: 5%;
-}
-
-.shape-sparkle-5 {
-    width: clamp(10px, 1vw, 18px);
-    top: 21%;
-    left: 8%;
-}
-
-.shape-sparkle-6 {
-    width: clamp(28px, 2.8vw, 52px);
-    top: 26%;
-    right: 12%;
-}
-
-.shape-sparkle-7 {
-    width: clamp(18px, 1.8vw, 32px);
-    top: 33%;
-    left: 15%;
-}
-
-.shape-sparkle-8 {
-    width: clamp(36px, 3.6vw, 68px);
-    top: 38%;
-    right: 3%;
-}
-
-.shape-sparkle-9 {
-    width: clamp(14px, 1.3vw, 24px);
-    top: 44%;
-    left: 3%;
-}
-
-.shape-sparkle-10 {
-    width: clamp(48px, 4.8vw, 90px);
-    top: 41%;
-    right: 18%;
-}
-
-.shape-sparkle-11 {
-    width: clamp(20px, 2vw, 38px);
-    top: 52%;
-    left: 25%;
-}
-
-.shape-sparkle-12 {
-    width: clamp(14px, 1.4vw, 26px);
-    top: 57%;
-    right: 8%;
-}
-
-/* More sparkles - organic placement across full viewport */
-.shape-sparkle-13 {
-    width: clamp(34px, 3.4vw, 65px);
-    top: 63%;
-    left: 12%;
-}
-
-.shape-sparkle-14 {
-    width: clamp(10px, 1vw, 20px);
-    top: 68%;
-    right: 52%;
-}
-
-.shape-sparkle-15 {
-    width: clamp(26px, 2.6vw, 50px);
-    top: 72%;
-    left: 6%;
-}
-
-.shape-sparkle-16 {
-    width: clamp(16px, 1.6vw, 30px);
-    top: 78%;
-    right: 38%;
-}
-
-.shape-sparkle-17 {
-    width: clamp(42px, 4.2vw, 80px);
-    top: 82%;
-    left: 18%;
-}
-
-.shape-sparkle-18 {
-    width: clamp(12px, 1.2vw, 22px);
-    top: 86%;
-    right: 25%;
-}
-
-.shape-sparkle-19 {
-    width: clamp(30px, 3vw, 55px);
-    top: 91%;
-    left: 10%;
-}
-
-.shape-sparkle-20 {
-    width: clamp(9px, 0.9vw, 17px);
-    top: 17%;
-    right: 58%;
-}
-
-.shape-sparkle-21 {
-    width: clamp(22px, 2.2vw, 42px);
-    top: 48%;
-    left: 20%;
-}
-
-.shape-sparkle-22 {
-    width: clamp(32px, 3.2vw, 60px);
-    top: 75%;
-    right: 50%;
-}
-
-/* Additional larger sparkles on the left */
-.shape-sparkle-23 {
-    width: clamp(52px, 5.2vw, 100px);
-    top: 8%;
-    left: 12%;
-}
-
-.shape-sparkle-24 {
-    width: clamp(44px, 4.4vw, 82px);
-    top: 28%;
-    left: 1%;
-}
-
-.shape-sparkle-25 {
-    width: clamp(55px, 5.5vw, 105px);
-    top: 55%;
-    left: 8%;
-}
-
-.shape-sparkle-26 {
-    width: clamp(46px, 4.6vw, 88px);
-    top: 38%;
-    left: 18%;
-}
-
-.shape-sparkle-27 {
-    width: clamp(50px, 5vw, 95px);
-    top: 85%;
-    left: 2%;
-}
-
-/* Additional sparkles between eye, bindu and purple flower */
-.shape-sparkle-28 {
-    width: clamp(28px, 2.8vw, 52px);
-    top: 25%;
-    left: 32%;
-}
-
-.shape-sparkle-29 {
-    width: clamp(18px, 1.8vw, 32px);
-    top: 38%;
-    left: 28%;
-}
-
-.shape-sparkle-30 {
-    width: clamp(34px, 3.4vw, 65px);
-    top: 52%;
-    left: 35%;
-}
-
-.shape-sparkle-31 {
-    width: clamp(14px, 1.4vw, 26px);
-    top: 32%;
-    left: 40%;
-}
-
-.shape-sparkle-32 {
-    width: clamp(24px, 2.4vw, 45px);
-    top: 62%;
-    left: 30%;
-}
-
-.shape-sparkle-33 {
-    width: clamp(20px, 2vw, 38px);
-    top: 45%;
-    left: 25%;
-}
-
-/* Sparkles intersecting viewport borders and bottom right */
-.shape-sparkle-34 {
-    width: clamp(30px, 3vw, 58px);
-    top: -1%;
-    right: 28%;
-}
-
-.shape-sparkle-35 {
-    width: clamp(22px, 2.2vw, 40px);
-    top: 40%;
-    right: -1%;
-}
-
-.shape-sparkle-36 {
-    width: clamp(38px, 3.8vw, 70px);
-    top: 92%;
-    right: 15%;
-}
-
-.shape-sparkle-37 {
-    width: clamp(18px, 1.8vw, 32px);
-    top: 85%;
-    right: 8%;
-}
-
-.shape-sparkle-38 {
-    width: clamp(28px, 2.8vw, 52px);
-    top: 78%;
-    right: 3%;
-}
-
-.shape-sparkle-39 {
-    width: clamp(14px, 1.4vw, 26px);
-    top: 70%;
-    right: -0.5%;
-}
-
-.shape-sparkle-40 {
-    width: clamp(34px, 3.4vw, 65px);
-    top: 88%;
-    right: 22%;
-}
-
-.shape-sparkle-41 {
-    width: clamp(18px, 1.8vw, 35px);
-    top: 95%;
-    right: 35%;
-}
-
-.shape-sparkle-42 {
-    width: clamp(25px, 2.5vw, 46px);
-    top: 65%;
-    right: 12%;
-}
-
-/* Additional small sparkles scattered across background */
-.shape-sparkle-43 {
-    width: clamp(8px, 0.8vw, 15px);
-    top: 15%;
-    left: 45%;
-}
-
-.shape-sparkle-44 {
-    width: clamp(10px, 1vw, 19px);
-    top: 33%;
-    right: 55%;
-}
-
-.shape-sparkle-45 {
-    width: clamp(6px, 0.6vw, 12px);
-    top: 58%;
-    left: 52%;
-}
-
-.shape-sparkle-46 {
-    width: clamp(9px, 0.9vw, 17px);
-    top: 22%;
-    right: 65%;
-}
-
-.shape-sparkle-47 {
-    width: clamp(11px, 1.1vw, 21px);
-    top: 73%;
-    left: 42%;
-}
-
-.shape-sparkle-48 {
-    width: clamp(7px, 0.7vw, 13px);
-    top: 8%;
-    right: 72%;
-}
-
-.shape-sparkle-49 {
-    width: clamp(10px, 1vw, 18px);
-    top: 45%;
-    left: 58%;
-}
-
-.shape-sparkle-50 {
-    width: clamp(8px, 0.8vw, 16px);
-    top: 82%;
-    right: 48%;
-}
-
-.shape-sparkle-51 {
-    width: clamp(11px, 1.1vw, 20px);
-    top: 28%;
-    left: 62%;
-}
-
-.shape-sparkle-52 {
-    width: clamp(6px, 0.6vw, 12px);
-    top: 67%;
-    right: 60%;
-}
-
-.shape-sparkle-53 {
-    width: clamp(9px, 0.9vw, 17px);
-    top: 12%;
-    left: 72%;
-}
-
-.shape-sparkle-54 {
-    width: clamp(8px, 0.8vw, 15px);
-    top: 50%;
-    right: 78%;
-}
-
-.shape-sparkle-55 {
-    width: clamp(10px, 1vw, 19px);
-    top: 38%;
-    left: 48%;
-}
-
-.shape-sparkle-56 {
-    width: clamp(7px, 0.7vw, 13px);
-    top: 90%;
-    right: 62%;
-}
-
-.shape-sparkle-57 {
-    width: clamp(10px, 1vw, 18px);
-    top: 18%;
-    left: 55%;
-}
-
-.shape-sparkle-58 {
-    width: clamp(8px, 0.8vw, 16px);
-    top: 76%;
-    right: 70%;
-}
-
-.shape-sparkle-59 {
-    width: clamp(11px, 1.1vw, 21px);
-    top: 42%;
-    left: 68%;
-}
-
-.shape-sparkle-60 {
-    width: clamp(6px, 0.6vw, 12px);
-    top: 60%;
-    right: 82%;
-}
-
-/* Static positions for constellation shapes - spread organically, same categories far apart */
-/* Using viewport-relative units with clamp() for responsive scaling */
-
-/* tetris-1 - top right area */
-.shape-2 {
-    width: clamp(100px, 10vw, 180px);
-    top: 6%;
-    right: 18%;
-    transform: rotate(180deg);
-}
-
-/* tetris-2 - bottom left area */
-.shape-3 {
-    width: clamp(140px, 14vw, 250px);
-    top: 82%;
-    left: 12%;
-}
-
-/* flower-purple - in front of portrait */
-.shape-4 {
+.bg-stage {
     position: fixed;
-    width: clamp(130px, 13vw, 240px);
-    top: 80%;
-    left: 38%;
-    z-index: 3;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
     pointer-events: none;
-    transform: rotate(10deg);
-    opacity: 0.5;
+    overflow: hidden;
 }
 
-/* cluster-blue - top left */
-.shape-5 {
-    width: clamp(65px, 6.5vw, 120px);
-    top: 7%;
-    left: 3%;
+.stage-sparkle {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.36;
+    will-change: transform, opacity;
 }
 
-/* cluster-purple - center area */
-.shape-6 {
-    width: clamp(100px, 10vw, 180px);
-    top: 35%;
-    right: 42%;
+.stage-shape {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform;
 }
 
-/* cube-1 - mid-left */
-.shape-7 {
-    width: clamp(95px, 9.5vw, 170px);
-    top: 55%;
-    left: 0%;
+.stage-shape--link {
+    pointer-events: auto;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
 }
 
-/* bindu - bottom right */
-.shape-8 {
-    width: clamp(100px, 10vw, 175px);
-    top: 77%;
-    right: 28%;
+.stage-shape--link:focus-visible {
+    outline: none;
 }
 
-/* eye-1 - behind Hello text */
-.shape-9 {
-    width: clamp(115px, 11.5vw, 200px);
-    top: 2%;
-    left: 29%;
+.stage-shape--link img {
+    transition: opacity 0.45s ease, filter 0.45s ease;
 }
 
-/* flower-blue - mid-right */
-.shape-10 {
-    width: clamp(105px, 10.5vw, 185px);
-    top: 48%;
-    right: 8%;
-    transform: rotate(15deg);
+.stage-shape--link:hover img,
+.stage-shape--link:focus-visible img {
+    opacity: 0.14 !important;
+    filter: blur(2px);
 }
 
-/* cube-2 - bottom right */
-.shape-11 {
-    width: clamp(90px, 9vw, 165px);
-    top: 80%;
-    right: 2%;
-}
-
-/* eye-2 - lower center */
-.shape-13 {
-    width: clamp(80px, 8vw, 140px);
-    top: 58%;
-    right: 42%;
-}
-
-/* Om Symbol at Top */
-.om-symbol-top {
-    position: fixed;
-    top: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 2rem;
-    color: var(--text-secondary);
-    z-index: 10;
-}
-
-
-/* Main Content Container - above grain overlay */
-.content {
-    max-width: clamp(800px, 50vw, 1400px);
-    margin-left: max(44%, 340px);
-    margin-right: clamp(60px, 8vw, 140px);
-    padding: 80px clamp(40px, 5vw, 80px);
-    position: relative;
-    z-index: 5;
-}
-
-/* Om Symbol */
-.om-symbol {
-    font-family: 'Helvetica Neue Condensed', 'Helvetica Condensed', 'Arial Narrow', Arial, sans-serif;
-    font-size: 1.1rem;
-    color: var(--text-primary);
-    margin-bottom: 2rem;
+.stage-shape-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    opacity: 0.9;
-}
-
-/* Typography - using clamp for fluid responsive sizing */
-h1, h2, h3 {
-    font-family: 'jgs', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    text-shadow: 0 0 15px rgba(255, 255, 255, 0.7), 0 0 30px rgba(255, 255, 255, 0.5), 0 0 50px rgba(255, 255, 255, 0.3), 0 0 80px rgba(255, 255, 255, 0.15);
-}
-
-h1 {
-    font-size: clamp(1.8rem, 2.4vw, 2.5rem);
+    white-space: nowrap;
+    font-family: var(--font-main);
+    font-size: 0.94rem;
     font-weight: 400;
-    color: var(--text-primary);
-    margin-bottom: 0.5rem;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow: 0 0 14px rgba(0, 0, 0, 0.92), 0 0 12px rgba(255, 255, 255, 0.24);
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.94);
+    transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.subtitle {
-    font-size: clamp(1rem, 1.2vw, 1.3rem);
-    color: var(--text-secondary);
-    margin-bottom: 3rem;
+.stage-shape--link:hover .stage-shape-label,
+.stage-shape--link:focus-visible .stage-shape-label {
+    opacity: 1;
+    transform: scale(1);
 }
 
-h2 {
-    font-size: clamp(1.3rem, 1.8vw, 2rem);
-    font-weight: 400;
-    color: var(--text-primary);
-    margin: 3rem 0 1rem;
+.stage-shape img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
 }
 
-h3 {
-    font-size: clamp(1rem, 1.2vw, 1.3rem);
-    font-weight: 400;
+/* ==========================================================================
+   HOME SECTION
+   ========================================================================== */
+
+.page-home {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(56px, 8vh, 100px) clamp(24px, 4vw, 64px);
+    pointer-events: none;
+}
+
+.home-stage {
+    width: var(--content-width);
+    display: grid;
+    grid-template-columns: var(--portrait-col-w, minmax(260px, 0.76fr)) minmax(360px, 1fr);
+    column-gap: clamp(28px, 3.2vw, 48px);
+    align-items: start;
+    position: relative;
+    transform: translateX(-1vw);
+    pointer-events: none;
+}
+
+.home-portrait-col {
+    position: relative;
+    align-self: start;
+    pointer-events: auto;
+}
+
+.portrait-frame {
+    position: relative;
+    width: 100%;
+    margin-top: -1.8%;
+}
+
+.home-portrait {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: brightness(0.84);
+    transition: filter 0.5s ease;
+    user-select: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.48) 84%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.48) 84%, transparent 98%);
+}
+
+.portrait-frame:hover .home-portrait {
+    filter: brightness(0.94);
+}
+
+.home-intro-col {
+    position: relative;
+    align-self: start;
+    width: 100%;
+    pointer-events: auto;
+}
+
+.home-om {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    margin-bottom: clamp(18px, 2.8vh, 34px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    pointer-events: none;
+}
+
+.home-om-icon {
+    width: calc(var(--title-size) * var(--text-scale) * 1.15);
+    height: calc(var(--title-size) * var(--text-scale) * 1.15);
+    display: block;
+    opacity: 0.86;
+    -webkit-user-drag: none;
+}
+
+.home-heading {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-family: var(--font-main);
+    font-weight: 500;
+    font-size: calc(var(--title-size) * var(--text-scale));
+    letter-spacing: 0.015em;
+    line-height: 1.38;
     color: var(--text-primary);
-    margin: 2rem 0 0.5rem;
+    text-shadow: 0 0 14px rgba(255, 255, 255, 0.24);
 }
 
 p {
-    font-size: clamp(0.9rem, 1vw, 1.05rem);
-    line-height: 1.6;
-    margin-bottom: 1rem;
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: calc(var(--body-size) * var(--text-scale));
+    line-height: var(--body-leading);
+    letter-spacing: var(--body-tracking);
+    margin-bottom: 1.05rem;
     color: var(--text-secondary);
-    text-align: justify;
+    text-align: left;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
 }
 
-/* Sections */
-section {
-    margin-bottom: 2rem;
+p:last-child {
+    margin-bottom: 0;
 }
 
-/* Links */
 a {
     color: var(--text-secondary);
     text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(226, 226, 234, 0.45);
+    transition: color 0.25s ease, text-shadow 0.25s ease, text-decoration-color 0.25s ease;
 }
 
 a:hover {
-    text-decoration: underline;
+    color: var(--link-color);
+    text-decoration-color: var(--link-color);
+    text-shadow: 0 0 14px rgba(65, 186, 238, 0.45);
 }
 
-/* Experience Section */
-.position {
-    margin-bottom: 2rem;
-}
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
 
-.highlight {
-    color: var(--text-secondary);
-    font-weight: 300;
-}
-
-/* Inline Sparkle */
-.inline-sparkle {
-    display: inline-block;
-    width: 2em;
-    height: 2em;
-    vertical-align: middle;
-    margin: 0 0em;
-}
-
-/* Publications */
-.publication {
-    margin-bottom: 2.5rem;
-}
-
-.publication h3 {
-    margin-top: 0;
-    margin-bottom: 0.5rem;
-}
-
-.authors {
-    font-size: clamp(0.85rem, 0.95vw, 1rem);
-    margin-bottom: 0.5rem;
-    color: var(--text-secondary);
-    font-style: italic;
-}
-
-.author-highlight {
-    color: #e040a0;
-    font-style: italic;
-}
-
-.venue {
-    font-size: clamp(0.85rem, 0.95vw, 1rem);
-    margin-bottom: 0.5rem;
-    color: var(--text-secondary);
-}
-
-.note {
-    font-size: clamp(0.8rem, 0.9vw, 0.95rem);
-    margin-top: 0.5rem;
-    margin-bottom: 0.5rem;
-    color: var(--text-secondary);
-    opacity: 0.8;
-}
-
-.links {
-    margin-top: 0.5rem;
-}
-
-.links a {
-    margin-right: 1rem;
-}
-
-/* Contact Section */
-.email {
-    color: var(--text-secondary);
-}
-
-/* Font Credit */
-.font-credit {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 10;
-}
-
-.font-credit p {
-    font-family: 'jgs', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    opacity: 0.5;
-    text-shadow: none;
-    text-align: right;
-}
-
-/* ============================================
-   PORTAL GATE - Link to immersive portal page
-   ============================================ */
-.portal-gate {
-    text-align: center;
-    padding: 40px 0 60px;
-}
-
-.portal-icon {
-    width: 50px;
-    height: 50px;
-    opacity: 0.4;
-    transition: opacity 0.4s ease, filter 0.4s ease;
-    animation: twinkle 5s ease-in-out infinite;
-}
-
-.portal-gate a:hover .portal-icon {
-    opacity: 0.85;
-    filter: drop-shadow(0 0 12px rgba(200, 180, 255, 0.5))
-            drop-shadow(0 0 30px rgba(150, 130, 255, 0.3));
-}
-
-/* Responsive Design */
-@media (max-width: 1200px) {
-    .content {
-        margin-left: 45%;
+@media (max-width: 1024px) {
+    :root {
+        --content-width: min(820px, 86vw);
     }
 }
 
-@media (max-width: 900px) {
-    .content {
-        padding: 60px 40px;
-        margin-left: 40%;
-        margin-right: 30px;
-    }
-}
-
-@media (max-width: 600px) {
-    .content {
-        padding: 40px 25px;
-        margin: 0 auto;
-        margin-left: 20px;
-        margin-right: 20px;
+@media (max-width: 760px) {
+    :root {
+        --content-width: 90vw;
     }
 
-    .portrait-container {
-        height: 45vh;
-        opacity: 0.25;
-        left: -10%;
-        bottom: 0;
-    }
-}
-
-/* Large screens - scale up graphics */
-@media (min-width: 1400px) {
-    .bg-shape {
-        transform: scale(1.15);
+    body {
+        overflow-y: auto;
     }
 
-    .shape-4 {
-        transform: rotate(10deg) scale(1.15);
+    .home-stage {
+        grid-template-columns: 1fr;
+        row-gap: 28px;
+        transform: none;
     }
 
-    .shape-2 {
-        transform: rotate(180deg) scale(1.15);
+    .portrait-frame {
+        max-width: 260px;
+        margin-top: 0;
     }
 
-    .shape-10 {
-        transform: rotate(15deg) scale(1.15);
-    }
-
-    [class*="shape-sparkle"] {
-        transform: scale(1.15);
-    }
-}
-
-/* Extra large screens - scale up more */
-@media (min-width: 1800px) {
-    .bg-shape {
-        transform: scale(1.35);
-    }
-
-    .shape-4 {
-        transform: rotate(10deg) scale(1.35);
-    }
-
-    .shape-2 {
-        transform: rotate(180deg) scale(1.35);
-    }
-
-    .shape-10 {
-        transform: rotate(15deg) scale(1.35);
-    }
-
-    [class*="shape-sparkle"] {
-        transform: scale(1.35);
-    }
-
-    .portrait-container {
-        height: 75vh;
-    }
-}
-
-/* Ultra wide screens */
-@media (min-width: 2200px) {
-    .bg-shape {
-        transform: scale(1.5);
-    }
-
-    .shape-4 {
-        transform: rotate(10deg) scale(1.5);
-    }
-
-    .shape-2 {
-        transform: rotate(180deg) scale(1.5);
-    }
-
-    .shape-10 {
-        transform: rotate(15deg) scale(1.5);
-    }
-
-    [class*="shape-sparkle"] {
-        transform: scale(1.5);
+    .home-om {
+        position: static;
+        margin-bottom: 14px;
+        justify-content: flex-start;
     }
 }

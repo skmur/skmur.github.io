@@ -8,261 +8,39 @@
     <link rel="icon" type="image/svg+xml" href="images/v2/bindu.svg">
 </head>
 <body>
-    <!-- Grain texture overlay — canvas-generated noise, tiled -->
-    <div class="grain-overlay"></div>
+    <!-- Subtle Constellation Canvas -->
+    <canvas id="constellation-canvas" class="constellation-canvas" aria-hidden="true"></canvas>
 
-    <!-- Portrait Background -->
-    <div class="portrait-container">
-        <img src="images/v2/portrait.svg" alt="Portrait" class="portrait">
-    </div>
+    <!-- Background Stage: all 13 original shapes + sparkles dispersed organically -->
+    <div id="bg-stage" class="bg-stage"></div>
 
-    <!-- Purple flower in front of portrait -->
-    <img src="images/v2/flower-purple.svg" alt="" class="bg-shape shape-4">
-
-    <!-- Background Shapes -->
-    <div class="background-shapes">
-        <!-- Sparkles with varying sizes -->
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-1">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-2">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-3">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-4">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-5">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-6">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-7">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-8">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-9">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-10">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-11">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-12">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-13">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-14">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-15">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-16">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-17">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-18">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-19">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-20">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-21">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-22">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-23">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-24">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-25">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-26">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-27">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-28">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-29">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-30">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-31">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-32">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-33">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-34">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-35">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-36">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-37">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-38">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-39">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-40">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-41">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-42">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-43">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-44">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-45">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-46">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-47">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-48">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-49">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-50">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-51">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-52">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-53">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-54">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-55">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-56">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-57">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-58">
-        <img src="images/v2/sparkle-1.svg" alt="" class="bg-shape shape-sparkle-59">
-        <img src="images/v2/sparkle-2.svg" alt="" class="bg-shape shape-sparkle-60">
-
-        <!-- Other shapes -->
-        <img src="images/v2/tetris-1.svg" alt="" class="bg-shape shape-2">
-        <img src="images/v2/tetris-2.svg" alt="" class="bg-shape shape-3">
-        <img src="images/v2/cluster-blue.svg" alt="" class="bg-shape shape-5">
-        <img src="images/v2/cluster-purple.svg" alt="" class="bg-shape shape-6">
-        <img src="images/v2/cube-1.svg" alt="" class="bg-shape shape-7">
-        <img src="images/v2/bindu.svg" alt="" class="bg-shape shape-8">
-        <img src="images/v2/eye-1.svg" alt="" class="bg-shape shape-9">
-        <img src="images/v2/flower-blue.svg" alt="" class="bg-shape shape-10">
-        <img src="images/v2/cube-2.svg" alt="" class="bg-shape shape-11">
-    </div>
-
-    <!-- Om Symbol -->
-    <!-- <div class="om-symbol-top"><p>ॐ</p></div> -->
-
-    <!-- Main Content -->
-    <main class="content">
-        <div class="om-symbol">ॐ</div>
-        <section class="intro">
-            <h2>Hello, my name is Sonia.</h2>
-
-            <p>I care about understanding humans as thinking, feeling, computational machines and using these insights to build artificial intelligence that better serves a diversity of human intelligence. I study how machines act as social partners, and use the tools of computational cognitive science and human-AI interaction to evaluate and improve their behavior. I view scientific research as a creative endeavor, and one vehicle for the <a href="https://www.gutenberg.org/files/16269/16269-h/16269-h.htm" target="_blank">thought-forms</a> I hope to project into the world. </p>
-            
-            <p>I am currently on leave from my PhD in Computer Science at Harvard University. I am grateful to be advised by Tomer Ullman, and to be supported by an NSF Graduate Research Fellowship and Kempner Institute Graduate Fellowship. Previously, I spent time collaborating with researchers at the UK AI Security Institute and Google DeepMind on human-AI complementarity for scalable oversight, was a Predoctoral Young Investigator at the Allen Institute for Artificial Intelligence (AI2) working on personalized descriptions of scientific concepts, and completed my undergraduate studies at Princeton University, where I got my start in computational cognitive science building models of word-color associations in humans to understand synesthesia.</p>
-
-        </section>
-
-        <section class="publications">
-            <h2>Selected Publications</h2>
-            <p><img src="images/v2/sparkle-1.svg" alt="sparkle" class="inline-sparkle"> spotlight talk</p>
-
-            <div class="publication">
-                <h3>Directing large language models to follow the letter or spirit of the law</h3>
-                <p class="authors">Peng Qian, Andrew Li, Sam Chen, <span class="author-highlight">Sonia K. Murthy</span>, Yonatan Belinkov, Tomer D. Ullman</p>
-                <p class="venue">arXiv (2026)</p>
-                <div class="links">
-                    <a href="https://arxiv.org/abs/2609.23083" target="_blank">preprint</a>
+    <!-- Home -->
+    <main id="page-home" class="page-home" aria-label="Home">
+        <div class="home-stage">
+            <div class="home-portrait-col">
+                <div class="portrait-frame">
+                    <img src="images/v2/portrait.svg" alt="Illustrated portrait of Sonia Murthy" class="home-portrait">
                 </div>
             </div>
 
-            <div class="publication">
-                <h3>Beyond Anthropomorphism: a Spectrum of Interface Metaphors for LLMs</h3>
-                <p class="authors">Jianna So, Connie Cheng, <span class="author-highlight">Sonia K. Murthy</span></p>
-                <p class="venue">CHI Extended Abstracts (2026)</p>
-                <div class="links">
-                    <a href="https://doi.org/10.1145/3772363.3798591" target="_blank">pdf</a>
+            <section class="home-intro-col">
+                <div class="home-om" aria-hidden="true">
+                    <img src="images/v2/om-white.png" alt="" class="home-om-icon">
                 </div>
-            </div>
+                <h2 class="home-heading">Hello, my name is Sonia.</h2>
 
-            <div class="publication">
-                <h3>Cognitive models can reveal interpretable value trade-offs in language models</h3>
-                <p class="authors"><span class="author-highlight">Sonia K. Murthy</span>, Rosie Zhao, Jennifer Hu, Sham Kakade, Markus Wulfmeier, Peng Qian, Tomer Ullman</p>
-                <p class="venue">ICLR (2026)</p>
-                <p class="note">An earlier iteration of this work appeared as spotlight talks at the<img src="images/v2/sparkle-1.svg" alt="sparkle" class="inline-sparkle">Pragmatic Reasoning in Language Models workshop @ COLM 2025 and<img src="images/v2/sparkle-1.svg" alt="sparkle" class="inline-sparkle">Interpreting Cognition in Deep Learning Models workshop @ NeurIPS 2025</p>
-                <div class="links">
-                    <a href="https://arxiv.org/abs/2506.20666" target="_blank">preprint</a>
-                    <a href="https://github.com/skmur/many-wolves" target="_blank">code</a>
-                    <a href="https://kempnerinstitute.harvard.edu/research/deeper-learning/using-cognitive-models-to-reveal-value-trade-offs-in-language-models/" target="_blank">Kempner Institute blog post</a>
-                </div>
-            </div>
+                <p>I care about understanding humans as thinking, feeling, computational machines and using these insights to build artificial intelligence that better serves a diversity of human intelligence. I study how machines act as social partners, and use the tools of computational cognitive science and human-AI interaction to evaluate and improve their behavior. I view scientific research as a creative endeavor, and as one vehicle for the <a href="https://www.gutenberg.org/files/16269/16269-h/16269-h.htm" target="_blank" rel="noopener">thought-forms</a> I hope to project into the world.</p>
 
-            <div class="publication">
-                <h3>Priors in Time: Missing Inductive Biases for Language Model Interpretability</h3>
-                <p class="authors">Ekdeep Singh Lubana*, Can Rager*, Sai Sumedh R. Hindupur*, Valerie Costa, Greta Tuckute, Oam Patel, <span class="author-highlight">Sonia K. Murthy</span>, Thomas Fel, Daniel Wurgaft, Eric J. Bigelow, Johnny Lin, Demba Ba, Martin Wattenberg, Fernanda Viegas, Melanie Weber, Aaron Mueller</p>
-                <p class="venue">ICLR (2026)</p>
-                <p class="note">An earlier iteration of this work appeared at the Interpreting Cognition in Deep Learning Models workshop @ NeurIPS 2025</p>
+                <p>I am currently on leave from my PhD in Computer Science at Harvard University, where I've been lucky to be advised by Tomer Ullman. My research is supported by an <a href="https://www.nsf.gov/funding/initiatives/grfp" target="_blank" rel="noopener">NSF Graduate Research Fellowship</a> and <a href="https://kempnerinstitute.harvard.edu/news/kempner-institute-announces-recipients-of-inaugural-graduate-student-fellowships/" target="_blank" rel="noopener">Kempner Institute Graduate Fellowship</a>.</p>
 
-                <div class="links">
-                    <a href="https://arxiv.org/abs/2511.01836" target="_blank">preprint</a>
-                </div>
-            </div>
-
-            <div class="publication">
-                <h3>One fish, two fish, but not the whole sea: Alignment reduces language models' conceptual diversity</h3>
-                <p class="authors"><span class="author-highlight">Sonia K. Murthy</span>, Tomer Ullman, Jennifer Hu</p>
-                <p class="venue">NAACL (2025)</p>
-                <div class="links">
-                    <a href="https://aclanthology.org/2025.naacl-long.561/" target="_blank">pdf</a>
-                    <a href="https://github.com/skmur/onefish-twofish" target="_blank">code</a>
-                    <a href="https://kempnerinstitute.harvard.edu/blog/alignment-reduces-language-models-conceptual-diversity/" target="_blank">Kempner Institute blog post</a>
-                </div>
-            </div>
-
-            <p>Please see <a href="https://scholar.google.com/citations?hl=en&user=MFLudqMAAAAJ&view_op=list_works" target="_blank">Google Scholar</a> for a full list of publications.</p> 
-
-            <!-- <div class="publication">
-                <h3>Comparing the Evaluation and Production of Loophole Behavior in Humans and Large Language Models</h3>
-                <p class="authors"><span class="author-highlight">Sonia K. Murthy</span>, Kiera Parece, Sophie Bridgers, Peng Qian, Tomer Ullman</p>
-                <p class="venue">EMNLP Findings (2023)</p>
-                <p class="note">An earlier iteration of this work appeared at the First Workshop on Theory of Mind in Communicating Agents @ ICML 2023</p>
-                <div class="links">
-                    <a href="https://aclanthology.org/2023.findings-emnlp.264/" target="_blank">pdf</a>
-                </div>
-            </div>
-
-            <div class="publication">
-                <h3>ACCoRD: A Multi-Document Approach to Generating Diverse Descriptions of Scientific Concepts</h3>
-                <p class="authors"><span class="author-highlight">Sonia K. Murthy</span>, Kyle Lo, Daniel King, Chandra Bhagavatula, Bailey Kuehl, Sophie Johnson, Jon Borchardt, Daniel S. Weld, Tom Hope, Doug Downey</p>
-                <p class="venue">EMNLP System Demonstrations (2022)</p>
-                <p class="note">An earlier iteration of this work appeared at the Fifth Widening Natural Language Processing Workshop @ EMNLP 2021</p>
-                <div class="links">
-                    <a href="https://aclanthology.org/2022.emnlp-demos.20/" target="_blank">pdf</a>
-                    <a href="https://accord.allenai.org" target="_blank">demo</a>
-                    <a href="https://github.com/allenai/ACCoRD" target="_blank">code</a>
-                    <a href="https://medium.com/ai2-blog/accord-generating-diverse-descriptions-of-scientific-concepts-7b1e15c1b0a7" target="_blank">AI2 blog post</a>
-                </div>
-            </div>
-
-            <div class="publication">
-                <h3>Shades of confusion: Lexical uncertainty modulates ad hoc coordination in an interactive communication task</h3>
-                <p class="authors"><span class="author-highlight">Sonia K. Murthy</span>, Thomas L. Griffiths, Robert D. Hawkins</p>
-                <p class="venue">Cognition (2022)</p>
-                <div class="links">
-                    <a href="https://doi.org/10.1016/j.cognition.2022.105166" target="_blank">pdf</a>
-                    <a href="https://github.com/hawkrobe/reference_games" target="_blank">code</a>
-                </div>
-            </div> -->
-        </section>
-
-         <section class="talks">
-            <h2>Invited talks</h2>
-
-            <!-- <p><img src="images/v2/sparkle-1.svg" alt="sparkle" class="inline-sparkle"> spotlight talk</p> -->
-
-            <p><span class="author-highlight">February 2026 </span> Brown University, ANCOR seminar series</p>
-            <!-- <p><span class="author-highlight">January 2026</span> Bay Area AI Safety meetup</p> -->
-            <!-- <p><span class="author-highlight">December 2025</span><img src="images/v2/sparkle-1.svg" alt="sparkle" class="inline-sparkle">Interpreting Cognition in Deep Learning Models workshop @ NeurIPS</p> -->
-            <p><span class="author-highlight">November 2025</span> Google DeepMind, VOICES team</p>
-            <!-- <p><span class="author-highlight">October 2025</span><img src="images/v2/sparkle-1.svg" alt="sparkle" class="inline-sparkle">Pragmatic Reasoning in Language Models workshop @ COLM</p> -->
-            <p><span class="author-highlight">October 2025</span> Annual Meeting of the Society for Neuroeconomics, "AI in Neuroeconomics" panel</p>
-
-            
-
-        </section>
-
-        <section class="end">
-
-            <p>If you would like to chat about research, or are a minority student considering graduate school in Psychology or Computer Science, please feel free to reach out to me at <span class="email">soniamurthy [at] g [dot] harvard [dot] edu</span> and I will do my best to respond!</span></p>
-
-            <!-- <a href="portal.html">
-                <img src="images/v2/eye-1.svg" alt="" class="portal-icon">
-            </a> -->
-        </section>
-
-        <footer class="font-credit">
-            <p>Jgs font by Adel Faure. Distributed by velvetyne.fr.</p>
-        </footer>
-
+                <p>Previously, I worked with the UK AI Security Institute and Google DeepMind to conduct studies on human-AI complementarity for scalable oversight, was a Predoctoral Young Investigator at the Allen Institute for Artificial Intelligence (AI2), and completed my undergraduate studies at Princeton University, where I got my start in computational cognitive science <a href="https://dataspace.princeton.edu/handle/88435/dsp016395wb11k" target="_blank" rel="noopener">modeling word-color associations in humans</a>.</p>
+            </section>
+        </div>
     </main>
 
     <!-- Cursor orb -->
-    <div class="cursor-orb"></div>
-    <script>
-        const orb = document.querySelector('.cursor-orb');
-        document.addEventListener('mousemove', (e) => {
-            orb.style.left = e.clientX + 'px';
-            orb.style.top = e.clientY + 'px';
-        });
+    <div class="cursor-orb" aria-hidden="true"></div>
 
-        // Generate grain texture once on load — tiny canvas, tiled as background
-        (function generateGrain() {
-            const size = 512;
-            const canvas = document.createElement('canvas');
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
-            const imageData = ctx.createImageData(size, size);
-            for (let i = 0; i < imageData.data.length; i += 4) {
-                // Multicolored grain - random RGB values with dark bias
-                imageData.data[i] = Math.random() * 100;      // Red
-                imageData.data[i + 1] = Math.random() * 120;  // Green
-                imageData.data[i + 2] = Math.random() * 180;  // Blue (slightly more)
-                imageData.data[i + 3] = 255;
-            }
-            ctx.putImageData(imageData, 0, 0);
-            const grain = document.querySelector('.grain-overlay');
-            grain.style.backgroundImage = `url(${canvas.toDataURL('image/png')})`;
-            grain.style.backgroundRepeat = 'repeat';
-            grain.style.backgroundSize = 'clamp(400px, 40vw, 800px) clamp(400px, 40vw, 800px)';
-        })();
-    </script>
+    <script src="app.js"></script>
 </body>
 </html>
