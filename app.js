@@ -29,7 +29,7 @@
             label: 'Email',
             ariaLabel: 'Email Sonia Murthy at soniamurthy@g.harvard.edu'
         },
-        { src: 'images/v2/cluster-purple.svg', x: 47,   y: 14.5, size: 116, rot: 0,   o: 0.40, depth: 0.48 },
+        { src: 'images/v2/cluster-purple.svg', x: 42,   y: 16,   size: 116, rot: 0,   o: 0.40, depth: 0.48 },
         {
             src: 'images/v2/tetris-1.svg',
             x: 75.5, y: 12.5, size: 138, rot: 0, imgRot: 180, o: 0.66, depth: 0.50,
@@ -86,7 +86,8 @@
         w: window.innerWidth,
         h: window.innerHeight,
         introRect: null,
-        portraitRect: null
+        portraitRect: null,
+        omRect: null
     };
 
     const dom = {
@@ -95,7 +96,8 @@
         cursorOrb: document.querySelector('.cursor-orb'),
         homeStage: document.querySelector('.home-stage'),
         introCol: document.querySelector('.home-intro-col'),
-        portraitEl: document.querySelector('.home-portrait')
+        portraitEl: document.querySelector('.home-portrait'),
+        omEl: document.querySelector('.home-om')
     };
 
     const ctx = dom.canvas ? dom.canvas.getContext('2d') : null;
@@ -117,6 +119,7 @@
     function updateContentRects() {
         state.introRect = dom.introCol ? dom.introCol.getBoundingClientRect() : null;
         state.portraitRect = dom.portraitEl ? dom.portraitEl.getBoundingClientRect() : null;
+        state.omRect = dom.omEl ? dom.omEl.getBoundingClientRect() : null;
     }
 
     // Automatically size the portrait column (and gently scale text on tighter desktop widths)
@@ -125,7 +128,7 @@
         if (!dom.homeStage || !dom.introCol || !dom.portraitEl) return;
         if (window.innerWidth <= 760) {
             dom.homeStage.style.removeProperty('--portrait-col-w');
-            dom.homeStage.style.setProperty('--text-scale', '1');
+            document.documentElement.style.setProperty('--text-scale', '1');
             updateContentRects();
             return;
         }
@@ -144,8 +147,8 @@
             const measure = (pW) => {
                 dom.homeStage.style.setProperty('--portrait-col-w', `${pW.toFixed(1)}px`);
                 const textH = dom.introCol.getBoundingClientRect().height;
-                // Account for -1.8% top alignment offset & soft transparent bottom fade (~2%)
-                const portraitVisH = pW * aspect * 0.965;
+                // Account for -1.8% top alignment offset & deeper transparent bottom fade (~5%)
+                const portraitVisH = pW * aspect * 0.94;
                 return { err: Math.abs(portraitVisH - textH), diff: textH - portraitVisH, textH, portraitVisH };
             };
 
@@ -178,14 +181,14 @@
         };
 
         // First solve at full typography scale
-        dom.homeStage.style.setProperty('--text-scale', '1');
+        document.documentElement.style.setProperty('--text-scale', '1');
         let sol = solveWidth();
 
         // On narrower desktop screens where the text block is still taller than the portrait
         // even at the best column split, gently scale down text size and re-solve once
         if (sol.diff > 18 && sol.textH > 0) {
             const scale = Math.max(0.84, Math.min(0.98, Math.sqrt(sol.portraitVisH / sol.textH)));
-            dom.homeStage.style.setProperty('--text-scale', scale.toFixed(3));
+            document.documentElement.style.setProperty('--text-scale', scale.toFixed(3));
             sol = solveWidth();
         }
 
@@ -469,6 +472,7 @@
         // 3. Soft home-neighborhood tether, calm ambient breeze, content border cushions & edge cushion
         const intro = state.introRect;
         const portrait = state.portraitRect;
+        const om = state.omRect;
         for (let i = 0; i < n; i++) {
             const node = shapeNodes[i];
 
@@ -505,10 +509,11 @@
                 node.ax += breezeX;
                 node.ay += breezeY;
 
-                // Maintain a clean, soft border around both the portrait and the intro text (plus the Om above text)
+                // Maintain a clean, soft border around the portrait, intro text, and top-center Om icon
                 const r = node.radius;
-                applyBoxCushion(node, intro, r * 0.92 + 54, r * 0.92 + 28, r * 0.92 + 28, r * 0.85 + 22);
+                applyBoxCushion(node, intro, r * 0.92 + 24, r * 0.92 + 28, r * 0.92 + 28, r * 0.85 + 22);
                 applyBoxCushion(node, portrait, r * 0.85 + 20, r * 0.80 + 18, r * 0.72 + 10, r * 0.85 + 22);
+                applyBoxCushion(node, om, r * 0.85 + 16, r * 0.85 + 24, r * 0.85 + 20, r * 0.85 + 24);
 
                 // Soft viewport edge cushion (allows drifting close to edges without clipping)
                 const pad = Math.max(24, node.radius * 0.45);

@@ -206,8 +206,8 @@ body {
     filter: brightness(0.84);
     transition: filter 0.5s ease;
     user-select: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.48) 84%, transparent 98%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.48) 84%, transparent 98%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.65) 72%, rgba(0, 0, 0, 0.22) 82%, rgba(0, 0, 0, 0.04) 89%, transparent 93%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.65) 72%, rgba(0, 0, 0, 0.22) 82%, rgba(0, 0, 0, 0.04) 89%, transparent 93%);
 }
 
 .portrait-frame:hover .home-portrait {
@@ -223,22 +223,22 @@ body {
 
 .home-om {
     position: absolute;
-    bottom: 100%;
-    left: 0;
-    right: 0;
-    margin-bottom: clamp(18px, 2.8vh, 34px);
+    top: clamp(24px, 4.4vh, 48px);
+    left: 50%;
+    transform: translateX(-50%);
     display: flex;
     justify-content: center;
     align-items: center;
     user-select: none;
     pointer-events: none;
+    z-index: 12;
 }
 
 .home-om-icon {
-    width: calc(var(--title-size) * var(--text-scale) * 0.95);
-    height: calc(var(--title-size) * var(--text-scale) * 0.95);
+    width: calc(var(--title-size) * var(--text-scale) * 1.1);
+    height: calc(var(--title-size) * var(--text-scale) * 1.1);
     display: block;
-    opacity: 0.86;
+    opacity: 0.82;
     -webkit-user-drag: none;
 }
 
@@ -315,8 +315,6 @@ a:hover {
     }
 
     .home-om {
-        position: static;
-        margin-bottom: 14px;
-        justify-content: flex-start;
+        top: 20px;
     }
 }
