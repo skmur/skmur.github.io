@@ -99,6 +99,60 @@ body {
     will-change: transform, opacity;
 }
 
+.stage-sparkle--link {
+    pointer-events: auto;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    opacity: 1;
+    padding: 14px;
+    box-sizing: content-box;
+    z-index: 3;
+}
+
+.stage-sparkle--link:focus-visible {
+    outline: none;
+}
+
+.stage-sparkle--link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: opacity 0.32s ease, filter 0.32s ease;
+}
+
+.stage-sparkle--link:hover img,
+.stage-sparkle--link:focus-visible img {
+    opacity: 0.08 !important;
+    filter: blur(2px);
+}
+
+.stage-sparkle-label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    white-space: nowrap;
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.98), 0 0 18px rgba(0, 0, 0, 0.95);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.92);
+    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stage-sparkle--link:hover .stage-sparkle-label,
+.stage-sparkle--link:focus-visible .stage-sparkle-label {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
 .stage-shape {
     position: absolute;
     pointer-events: none;
@@ -133,7 +187,9 @@ body {
     align-items: center;
     justify-content: center;
     text-align: center;
-    white-space: nowrap;
+    white-space: normal;
+    text-wrap: balance;
+    padding: 0 4px;
     font-family: var(--font-main);
     font-size: 0.94rem;
     font-weight: 400;
@@ -179,9 +235,9 @@ body {
 .home-stage {
     width: var(--content-width);
     display: grid;
-    grid-template-columns: var(--portrait-col-w, minmax(260px, 0.76fr)) minmax(360px, 1fr);
+    grid-template-columns: var(--portrait-col-w, minmax(240px, 0.68fr)) minmax(380px, 1fr);
     column-gap: clamp(28px, 3.2vw, 48px);
-    align-items: start;
+    align-items: center;
     position: relative;
     transform: translateX(-1vw);
     pointer-events: none;
@@ -189,14 +245,14 @@ body {
 
 .home-portrait-col {
     position: relative;
-    align-self: start;
+    align-self: center;
     pointer-events: auto;
 }
 
 .portrait-frame {
     position: relative;
     width: 100%;
-    margin-top: -1.8%;
+    margin-top: 2%;
 }
 
 .home-portrait {
@@ -216,7 +272,7 @@ body {
 
 .home-intro-col {
     position: relative;
-    align-self: start;
+    align-self: center;
     width: 100%;
     pointer-events: auto;
 }
@@ -235,10 +291,10 @@ body {
 }
 
 .home-om-icon {
-    width: calc(var(--title-size) * var(--text-scale) * 1.1);
-    height: calc(var(--title-size) * var(--text-scale) * 1.1);
+    width: calc(var(--title-size) * var(--text-scale) * 0.98);
+    height: calc(var(--title-size) * var(--text-scale) * 0.98);
     display: block;
-    opacity: 0.82;
+    opacity: 0.72;
     -webkit-user-drag: none;
 }
 

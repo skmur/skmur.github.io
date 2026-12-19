@@ -8,16 +8,42 @@
 (function () {
     'use strict';
 
+    // Sparkle specs: [x%, y%, sizePx, imgIdx, depth, optionalLink]
+    // The 4 largest stars link to the external artworks and papers; smaller stars remain ambient.
     const SPARKLE_SPECS = [
-        [4, 5, 16, 1, 0.25],   [12, 9, 44, 1, 0.45],  [23, 6, 14, 2, 0.3],   [38, 10, 22, 1, 0.5],
-        [56, 7, 34, 1, 0.4],   [71, 4, 15, 2, 0.35],  [94, 9, 40, 1, 0.55],  [6, 22, 12, 1, 0.25],
-        [15, 31, 18, 2, 0.4],  [3, 45, 15, 2, 0.35],  [8, 60, 38, 1, 0.6],   [4, 76, 26, 1, 0.45],
-        [14, 86, 36, 1, 0.5],  [28, 90, 18, 2, 0.35], [44, 86, 14, 1, 0.3],  [62, 91, 28, 1, 0.45],
-        [77, 89, 34, 2, 0.55], [93, 83, 24, 1, 0.5],  [95, 74, 16, 2, 0.4],  [82, 22, 22, 1, 0.5],
+        [4, 5, 16, 1, 0.25],
+        [18, 7.5, 68, 1, 0.45, {
+            href: 'archive/Dove_agricultural_augury_kantu.pdf',
+            label: 'Dove (1993)',
+            ariaLabel: "Michael R. Dove (1993) — Uncertainty, Humility, and Adaptation in the Tropical Forest: The Agricultural Augury of the Kantu' (PDF)"
+        }],
+        [23, 6, 14, 2, 0.3],   [38, 10, 22, 1, 0.5],
+        [56, 7, 22, 1, 0.4],   [71, 4, 15, 2, 0.35],
+        [91.5, 9.5, 68, 1, 0.55, {
+            href: 'https://www.artic.edu/exhibitions/10279/ellsworth-kelly-spectrum-colors-arranged-by-chance',
+            label: 'Kelly (1951–53)',
+            ariaLabel: 'Ellsworth Kelly (1951–53) — Spectrum Colors Arranged by Chance (Art Institute of Chicago)'
+        }],
+        [6, 22, 12, 1, 0.25],
+        [15, 31, 18, 2, 0.4],  [3, 45, 15, 2, 0.35],
+        [8.5, 58, 66, 1, 0.6, {
+            href: 'archive/Rutherford_theoria_and_darsan.pdf',
+            label: 'Rutherford (2000)',
+            ariaLabel: 'Ian Rutherford (2000) — Theoria and Darśan: Pilgrimage and Vision in Greece and India (PDF)'
+        }],
+        [4, 76, 22, 1, 0.45],
+        [14, 86, 22, 1, 0.5],  [28, 90, 18, 2, 0.35], [44, 86, 14, 1, 0.3],  [62, 91, 24, 1, 0.45],
+        [75, 90, 22, 2, 0.55],
+        [92, 83.5, 58, 2, 0.5, {
+            href: 'https://collections.vam.ac.uk/item/O1193787/computer-composition-with-lines-photograph-a-michael-noll/',
+            label: 'Noll (1964)',
+            ariaLabel: 'A. Michael Noll (1964) — Computer Composition with Lines (V&A Museum)'
+        }],
+        [95, 74, 16, 2, 0.4],  [82, 22, 22, 1, 0.5],
         [95, 24, 20, 1, 0.35], [82, 12, 16, 2, 0.4],  [66, 16, 12, 1, 0.3],  [48, 15, 11, 2, 0.25],
         [31, 18, 14, 1, 0.3],  [19, 79, 16, 2, 0.4],  [36, 80, 20, 1, 0.45], [53, 82, 13, 2, 0.3],
-        [72, 75, 18, 1, 0.4],  [88, 43, 22, 2, 0.45], [9, 42, 26, 2, 0.5],   [79, 30, 16, 1, 0.45],
-        [45, 4, 24, 2, 0.4],   [26, 95, 22, 1, 0.35]
+        [72, 75, 18, 1, 0.4],  [88, 43, 22, 2, 0.45], [9, 42, 22, 2, 0.5],   [79, 30, 16, 1, 0.45],
+        [45, 4, 22, 2, 0.4],   [26, 95, 22, 1, 0.35]
     ];
 
     const ORIGINAL_SHAPES = [
@@ -26,7 +52,7 @@
             src: 'images/v2/eye-1.svg',
             x: 29, y: 13, size: 136, rot: 0, o: 0.64, depth: 0.42,
             href: 'mailto:soniamurthy@g.harvard.edu',
-            label: 'Email',
+            label: 'email',
             ariaLabel: 'Email Sonia Murthy at soniamurthy@g.harvard.edu'
         },
         { src: 'images/v2/cluster-purple.svg', x: 42,   y: 16,   size: 116, rot: 0,   o: 0.40, depth: 0.48 },
@@ -34,47 +60,47 @@
             src: 'images/v2/tetris-1.svg',
             x: 75.5, y: 12.5, size: 138, rot: 0, imgRot: 180, o: 0.66, depth: 0.50,
             href: 'https://scholar.google.com/citations?hl=en&user=MFLudqMAAAAJ&view_op=list_works',
-            label: 'Google Scholar',
+            label: 'google scholar',
             ariaLabel: 'Google Scholar publications'
         },
         {
             src: 'images/v2/cube-1.svg',
-            x: 90.5, y: 24, size: 128, rot: 0, o: 0.58, depth: 0.55,
-            href: 'https://www.artic.edu/exhibitions/10279/ellsworth-kelly-spectrum-colors-arranged-by-chance',
-            label: 'Kelly (1951–53)',
-            ariaLabel: 'Ellsworth Kelly (1951–53) — Spectrum Colors Arranged by Chance (Art Institute of Chicago)'
+            x: 90.5, y: 24, size: 128, rot: 0, o: 0.62, depth: 0.55,
+            href: 'https://dl.acm.org/doi/pdf/10.1145/3772363.3798591',
+            label: 'interface design',
+            ariaLabel: 'Interface design paper (CHI 2026 PDF)'
         },
         {
             src: 'images/v2/flower-pink.svg',
-            x: 8.5, y: 42, size: 118, rot: -12, o: 0.56, depth: 0.44,
-            href: 'archive/Dove_agricultural_augury_kantu.pdf',
-            label: 'Dove (1993)',
-            ariaLabel: "Michael R. Dove (1993) — Uncertainty, Humility, and Adaptation in the Tropical Forest: The Agricultural Augury of the Kantu' (PDF)"
+            x: 8.5, y: 42, size: 118, rot: -12, o: 0.62, depth: 0.44,
+            href: 'https://aclanthology.org/2025.naacl-long.561.pdf',
+            label: 'conceptual diversity',
+            ariaLabel: 'Conceptual diversity paper (NAACL 2025 PDF)'
         },
         { src: 'images/v2/eye-2.svg',          x: 91,   y: 51,   size: 120, rot: 0,   o: 0.42, depth: 0.40 },
         { src: 'images/v2/cube-2.svg',         x: 9,    y: 71,   size: 118, rot: 0,   o: 0.46, depth: 0.58 },
         { src: 'images/v2/flower-blue.svg',    x: 88.5, y: 71,   size: 144, rot: 15,  o: 0.46, depth: 0.46 },
         {
             src: 'images/v2/tetris-2.svg',
-            x: 23, y: 82, size: 156, rot: 0, o: 0.56, depth: 0.42,
-            href: 'archive/Rutherford_theoria_and_darsan.pdf',
-            label: 'Rutherford (2000)',
-            ariaLabel: 'Ian Rutherford (2000) — Theoria and Darśan: Pilgrimage and Vision in Greece and India (PDF)'
+            x: 23, y: 82, size: 156, rot: 0, o: 0.62, depth: 0.42,
+            href: 'https://proceedings.iclr.cc/paper_files/paper/2026/file/dc74a7c09fcf71705f433b52067edc05-Paper-Conference.pdf',
+            label: 'cognitive interpretability',
+            ariaLabel: 'Cognitive interpretability paper (ICLR 2026 PDF)'
         },
         { src: 'images/v2/flower-purple.svg',  x: 40,   y: 79,   size: 132, rot: 10,  o: 0.42, depth: 0.46 },
         {
             src: 'images/v2/bindu.svg',
             x: 62, y: 84, size: 130, rot: 0, o: 0.66, depth: 0.44,
             href: 'writing/Murthy_divine_machinery.pdf',
-            label: 'Divine Machinery',
+            label: 'divine machinery',
             ariaLabel: 'Read Divine Machinery essay (PDF)'
         },
         {
             src: 'images/v2/cube-3.svg',
-            x: 82.5, y: 84, size: 124, rot: 0, o: 0.58, depth: 0.60,
-            href: 'https://collections.vam.ac.uk/item/O1193787/computer-composition-with-lines-photograph-a-michael-noll/',
-            label: 'Noll (1964)',
-            ariaLabel: 'A. Michael Noll (1964) — Computer Composition with Lines (V&A Museum)'
+            x: 82.5, y: 84, size: 124, rot: 0, o: 0.62, depth: 0.60,
+            href: 'https://arxiv.org/pdf/2611.36627',
+            label: 'evaluations',
+            ariaLabel: 'Evaluations paper (arXiv PDF)'
         }
     ];
 
@@ -140,16 +166,17 @@
         }
 
         const aspect = 940 / 897; // natural portrait.svg height / width
-        const minW = Math.max(220, stageW * 0.28);
-        const maxW = Math.min(480, stageW * 0.45);
+        const minW = Math.max(200, stageW * 0.24);
+        const maxW = Math.min(380, stageW * 0.37);
 
         const solveWidth = () => {
             const measure = (pW) => {
                 dom.homeStage.style.setProperty('--portrait-col-w', `${pW.toFixed(1)}px`);
                 const textH = dom.introCol.getBoundingClientRect().height;
-                // Account for -1.8% top alignment offset & deeper transparent bottom fade (~5%)
+                // Keep the portrait slightly smaller (~86% of text height) and vertically centered beside the text
+                const targetH = textH * 0.86;
                 const portraitVisH = pW * aspect * 0.94;
-                return { err: Math.abs(portraitVisH - textH), diff: textH - portraitVisH, textH, portraitVisH };
+                return { err: Math.abs(portraitVisH - targetH), diff: targetH - portraitVisH, textH: targetH, portraitVisH };
             };
 
             let bestW = (minW + maxW) * 0.5;
@@ -231,25 +258,68 @@
         syncPortraitHeight();
 
         SPARKLE_SPECS.forEach((sp, i) => {
-            const [xPct, yPct, size, imgIdx, depth] = sp;
-            const img = document.createElement('img');
-            img.src = `images/v2/sparkle-${imgIdx}.svg`;
-            img.alt = '';
-            img.className = 'stage-sparkle';
-            img.style.width = size + 'px';
-            img.style.left = xPct + '%';
-            img.style.top = yPct + '%';
-            dom.stage.appendChild(img);
+            const [xPct, yPct, size, imgIdx, depth, linkSpec] = sp;
+            const isLink = Boolean(linkSpec && linkSpec.href);
+            let el;
+            let imgEl;
 
-            sparkleNodes.push({
-                el: img,
+            if (isLink) {
+                const a = document.createElement('a');
+                a.className = 'stage-sparkle stage-sparkle--link';
+                a.href = linkSpec.href;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.setAttribute('aria-label', linkSpec.ariaLabel || linkSpec.label || '');
+                a.style.width = size + 'px';
+                a.style.left = xPct + '%';
+                a.style.top = yPct + '%';
+
+                imgEl = document.createElement('img');
+                imgEl.src = `images/v2/sparkle-${imgIdx}.svg`;
+                imgEl.alt = '';
+                a.appendChild(imgEl);
+
+                const cap = document.createElement('span');
+                cap.className = 'stage-sparkle-label';
+                cap.textContent = linkSpec.label;
+                a.appendChild(cap);
+
+                dom.stage.appendChild(a);
+                el = a;
+            } else {
+                imgEl = document.createElement('img');
+                imgEl.src = `images/v2/sparkle-${imgIdx}.svg`;
+                imgEl.alt = '';
+                imgEl.className = 'stage-sparkle';
+                imgEl.style.width = size + 'px';
+                imgEl.style.left = xPct + '%';
+                imgEl.style.top = yPct + '%';
+                imgEl.setAttribute('aria-hidden', 'true');
+                dom.stage.appendChild(imgEl);
+                el = imgEl;
+            }
+
+            const sNode = {
+                el,
+                imgEl,
+                isLink,
+                hovered: false,
                 baseXPct: xPct,
                 baseYPct: yPct,
                 x: (xPct / 100) * w,
                 y: (yPct / 100) * h,
                 depth,
                 seed: i * 1.718
-            });
+            };
+
+            if (isLink) {
+                el.addEventListener('mouseenter', () => { sNode.hovered = true; });
+                el.addEventListener('mouseleave', () => { sNode.hovered = false; });
+                el.addEventListener('focus', () => { sNode.hovered = true; });
+                el.addEventListener('blur', () => { sNode.hovered = false; });
+            }
+
+            sparkleNodes.push(sNode);
         });
 
         ORIGINAL_SHAPES.forEach((spec, i) => {
@@ -563,14 +633,21 @@
         for (const s of sparkleNodes) {
             const baseX = (s.baseXPct / 100) * w;
             const baseY = (s.baseYPct / 100) * h;
-            const ox = Math.sin(state.t * 0.45 + s.seed) * 3.5;
-            const oy = Math.cos(state.t * 0.38 + s.seed * 1.2) * 3.5;
+            const ox = s.hovered ? 0 : Math.sin(state.t * 0.45 + s.seed) * 3.5;
+            const oy = s.hovered ? 0 : Math.cos(state.t * 0.38 + s.seed * 1.2) * 3.5;
 
             s.x = baseX + ox;
             s.y = baseY + oy;
 
-            const twinkle = 0.22 + 0.32 * (0.5 + 0.5 * Math.sin(state.t * 1.4 + s.seed * 3));
-            s.el.style.opacity = twinkle.toFixed(2);
+            if (s.isLink) {
+                if (!s.hovered) {
+                    const twinkle = 0.50 + 0.28 * (0.5 + 0.5 * Math.sin(state.t * 1.2 + s.seed * 3));
+                    s.imgEl.style.opacity = twinkle.toFixed(2);
+                }
+            } else {
+                const twinkle = 0.22 + 0.32 * (0.5 + 0.5 * Math.sin(state.t * 1.4 + s.seed * 3));
+                s.el.style.opacity = twinkle.toFixed(2);
+            }
             s.el.style.transform = `translate3d(calc(-50% + ${ox.toFixed(2)}px), calc(-50% + ${oy.toFixed(2)}px), 0)`;
         }
     }
