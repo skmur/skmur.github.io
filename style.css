@@ -235,8 +235,8 @@ body {
 }
 
 .home-om-icon {
-    width: calc(var(--title-size) * var(--text-scale) * 1.15);
-    height: calc(var(--title-size) * var(--text-scale) * 1.15);
+    width: calc(var(--title-size) * var(--text-scale) * 0.95);
+    height: calc(var(--title-size) * var(--text-scale) * 0.95);
     display: block;
     opacity: 0.86;
     -webkit-user-drag: none;
