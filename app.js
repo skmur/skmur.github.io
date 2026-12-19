@@ -166,15 +166,15 @@
         }
 
         const aspect = 940 / 897; // natural portrait.svg height / width
-        const minW = Math.max(200, stageW * 0.24);
-        const maxW = Math.min(380, stageW * 0.37);
+        const minW = Math.max(210, stageW * 0.26);
+        const maxW = Math.min(415, stageW * 0.41);
 
         const solveWidth = () => {
             const measure = (pW) => {
                 dom.homeStage.style.setProperty('--portrait-col-w', `${pW.toFixed(1)}px`);
                 const textH = dom.introCol.getBoundingClientRect().height;
-                // Keep the portrait slightly smaller (~86% of text height) and vertically centered beside the text
-                const targetH = textH * 0.86;
+                // Keep the portrait slightly smaller (~94% of text height) and vertically centered beside the text
+                const targetH = textH * 0.94;
                 const portraitVisH = pW * aspect * 0.94;
                 return { err: Math.abs(portraitVisH - targetH), diff: targetH - portraitVisH, textH: targetH, portraitVisH };
             };
@@ -277,6 +277,7 @@
                 imgEl = document.createElement('img');
                 imgEl.src = `images/v2/sparkle-${imgIdx}.svg`;
                 imgEl.alt = '';
+                imgEl.style.opacity = '0.70';
                 a.appendChild(imgEl);
 
                 const cap = document.createElement('span');
@@ -308,6 +309,8 @@
                 baseYPct: yPct,
                 x: (xPct / 100) * w,
                 y: (yPct / 100) * h,
+                ox: 0,
+                oy: 0,
                 depth,
                 seed: i * 1.718
             };
@@ -633,22 +636,24 @@
         for (const s of sparkleNodes) {
             const baseX = (s.baseXPct / 100) * w;
             const baseY = (s.baseYPct / 100) * h;
-            const ox = s.hovered ? 0 : Math.sin(state.t * 0.45 + s.seed) * 3.5;
-            const oy = s.hovered ? 0 : Math.cos(state.t * 0.38 + s.seed * 1.2) * 3.5;
-
-            s.x = baseX + ox;
-            s.y = baseY + oy;
+            const targetOx = s.hovered ? 0 : Math.sin(state.t * 0.45 + s.seed) * 3.5;
+            const targetOy = s.hovered ? 0 : Math.cos(state.t * 0.38 + s.seed * 1.2) * 3.5;
 
             if (s.isLink) {
-                if (!s.hovered) {
-                    const twinkle = 0.50 + 0.28 * (0.5 + 0.5 * Math.sin(state.t * 1.2 + s.seed * 3));
-                    s.imgEl.style.opacity = twinkle.toFixed(2);
-                }
+                // Smoothly ease offset (never snaps on hover/unhover) and let pure CSS drive the 0.45s dissolve
+                const ease = Math.min(1, 0.08 * dt);
+                s.ox += (targetOx - s.ox) * ease;
+                s.oy += (targetOy - s.oy) * ease;
             } else {
+                s.ox = targetOx;
+                s.oy = targetOy;
                 const twinkle = 0.22 + 0.32 * (0.5 + 0.5 * Math.sin(state.t * 1.4 + s.seed * 3));
                 s.el.style.opacity = twinkle.toFixed(2);
             }
-            s.el.style.transform = `translate3d(calc(-50% + ${ox.toFixed(2)}px), calc(-50% + ${oy.toFixed(2)}px), 0)`;
+
+            s.x = baseX + s.ox;
+            s.y = baseY + s.oy;
+            s.el.style.transform = `translate3d(calc(-50% + ${s.ox.toFixed(2)}px), calc(-50% + ${s.oy.toFixed(2)}px), 0)`;
         }
     }
 

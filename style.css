@@ -120,12 +120,12 @@ body {
     height: auto;
     user-select: none;
     -webkit-user-drag: none;
-    transition: opacity 0.32s ease, filter 0.32s ease;
+    transition: opacity 0.45s ease, filter 0.45s ease;
 }
 
 .stage-sparkle--link:hover img,
 .stage-sparkle--link:focus-visible img {
-    opacity: 0.08 !important;
+    opacity: 0.12 !important;
     filter: blur(2px);
 }
 
@@ -139,12 +139,12 @@ body {
     font-weight: 400;
     letter-spacing: 0.03em;
     line-height: 1.2;
-    color: #ffffff;
-    text-shadow: 0 0 10px rgba(0, 0, 0, 0.98), 0 0 18px rgba(0, 0, 0, 0.95);
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow: 0 0 14px rgba(0, 0, 0, 0.94), 0 0 12px rgba(255, 255, 255, 0.24);
     pointer-events: none;
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.92);
-    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translate(-50%, -50%) scale(0.94);
+    transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stage-sparkle--link:hover .stage-sparkle-label,
